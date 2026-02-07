@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Example</title>
+</head>
+<body>
+    <h1>WebSocket Example</h1>
+     <form id="form" action="">
+      <input id="input" autocomplete="off" /><button>Send</button>
+    </form>
+     <ul id="messages"></ul>
+     <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // Connect to the WebSocket server
+        const socket = io();
+        const form = document.getElementById('form');
+        const input = document.getElementById('input');
+        const messages = document.getElementById('messages');
+
+          socket.on('chat-message', (msg) => {
+            const item = document.createElement('li');
+            item.innerText = msg;
+            messages.appendChild(item);
+            window.scrollTo(0, document.body.scrollHeight);
+        })
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if(input){
+                const message = input.value;
+                console.log(message);
+                socket.emit('chat-message', message);
+                input.value = '';
+            }
+        });
+    </script>
+</body>
+</html>

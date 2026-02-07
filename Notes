@@ -1,0 +1,10 @@
+---------->Types<-----------
+
+-->Primitive Types
+1.Number
+2.String
+3.Boolean
+
+-->Syntax
+let variableName: type = value
+

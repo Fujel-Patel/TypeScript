@@ -1,0 +1,8 @@
+auth middleware use to authenticate user
+ -it's take cookie or header(bearer ) and take token and verify user
+
+auth controller or function genrate token
+ - example login or signup page generate token
+ - we will need to send this token from server to client or user
+ - we send it this token through (cookie or response(header))
+ - we will have also another method is sessionId
